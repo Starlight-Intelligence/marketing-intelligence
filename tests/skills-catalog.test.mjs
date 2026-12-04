@@ -6,9 +6,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, cpSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { build, missingEvals, collect, summary, START, END } from '../scripts/skills-catalog.mjs';
 
-const script = new URL('../scripts/skills-catalog.mjs', import.meta.url).pathname;
+const script = fileURLToPath(new URL('../scripts/skills-catalog.mjs', import.meta.url));
 const run = (root, ...args) => spawnSync(process.execPath, [script, ...args, root], { encoding: 'utf8' });
 
 const skill = (name, version) =>
@@ -39,6 +40,29 @@ function fixture() {
   writeFileSync(join(root, 'skills', 'README.md'), `# Skills\n\nIntro.\n\n${START}\n${END}\n\nOutro.\n`);
   return root;
 }
+
+test('quoted values unquote as a pair and the order ignores locale', () => {
+  const root = fixture();
+  try {
+    writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'), "---\nname: alpha\ndescription: 'Don''t guess. Use when x.'\n---\n");
+    assert.equal(collect(root).find((s) => s.name === 'alpha').summary, "Don't guess.");
+    writeFileSync(join(root, 'skills', 'alpha', 'SKILL.md'), "---\nname: alpha\ndescription: Grow the founders'\n---\n");
+    assert.equal(collect(root).find((s) => s.name === 'alpha').summary, "Grow the founders'");
+    const r = spawnSync(process.execPath, [script, root], { encoding: 'utf8', env: { ...process.env, LC_ALL: 'cs_CZ.UTF-8' } });
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(spawnSync(process.execPath, [script, '--check', root], { encoding: 'utf8' }).status, 0);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('a CRLF checkout of skills/README.md is not drift', () => {
+  const root = fixture();
+  try {
+    run(root);
+    const f = join(root, 'skills', 'README.md');
+    writeFileSync(f, readFileSync(f, 'utf8').replace(/\n/g, '\r\n'));
+    assert.equal(run(root, '--check').status, 0);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
 
 test('summary keeps the first sentence and escapes table pipes', () => {
   assert.equal(summary('Plan a launch. Use when x.'), 'Plan a launch.');

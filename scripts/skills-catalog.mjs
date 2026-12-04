@@ -20,25 +20,33 @@ export const PLANNED = [
 ];
 
 const posix = (p) => p.split(/[\\/]/).join('/');
+// Code-point order, so the table is identical in every locale.
+const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const lf = (t) => t.replace(/\r\n/g, '\n');
+function unquote(v) {
+  if (v.length >= 2 && v[0] === "'" && v.endsWith("'")) return v.slice(1, -1).replace(/''/g, "'");
+  if (v.length >= 2 && v[0] === '"' && v.endsWith('"')) return v.slice(1, -1).replace(/\\(.)/g, '$1');
+  return v;
+}
 
 function field(fm, key) {
   const m = fm.match(new RegExp(`^${key}:[ \\t]*(.*)$`, 'm'));
   if (!m) return '';
   let v = m[1].trim();
-  if (v === '>' || v === '|' || v === '>-' || v === '|-') {
+  if (/^[>|][+-]?\d*[+-]?$/.test(v)) {
     const lines = fm.slice(m.index + m[0].length).split(/\r?\n/).slice(1);
     const body = [];
     for (const l of lines) { if (/^\s+\S/.test(l)) body.push(l.trim()); else if (l.trim()) break; }
     v = body.join(' ');
   }
-  return v.replace(/^["']|["']$/g, '');
+  return unquote(v);
 }
 
 function nested(fm, parent, key) {
   const m = fm.match(new RegExp(`^${parent}:\\s*\\r?\\n((?:[ \\t]+.*\\r?\\n?)*)`, 'm'));
   if (!m) return '';
   const k = m[1].match(new RegExp(`^[ \\t]+${key}:[ \\t]*(\\S+)`, 'm'));
-  return k ? k[1].replace(/^["']|["']$/g, '') : '';
+  return k ? unquote(k[1]) : '';
 }
 
 // First sentence of the description, without the trigger phrases that follow it.
@@ -67,7 +75,9 @@ const isTriggerGrader = (dir, name) => {
   if (!existsSync(g)) return false;
   return readdirSync(g).some((f) => {
     const t = readFileSync(join(g, f), 'utf8');
-    return /^tool:\s*Skill\s*$/m.test(t) && t.includes(`)?${name}"`) && !/^max:\s*0\s*$/m.test(t);
+    const m = t.match(/^input_match:\s*(.+)$/m);
+    return /^tool:\s*Skill\s*$/m.test(t) && !!m && new RegExp(`[:"?)]${name}\\\\?"`).test(m[1])
+      && !/^max:\s*0\s*$/m.test(t) && !/^min:\s*0\s*$/m.test(t);
   });
 };
 
@@ -95,7 +105,7 @@ export function collect(root = '.') {
       summary: summary(field(fm, 'description')),
       covered: cov.trigger.length > 0 && cov.noTrigger.length > 0,
     };
-  }).sort((a, b) => a.plugin.localeCompare(b.plugin) || a.name.localeCompare(b.name));
+  }).sort((a, b) => cmp(a.plugin, b.plugin) || cmp(a.name, b.name));
 }
 
 export function missingEvals(root = '.') {
@@ -134,7 +144,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const check = process.argv.includes('--check');
   const root = process.argv.slice(2).find((a) => !a.startsWith('--')) || '.';
   const file = join(root, 'skills', 'README.md');
-  const current = readFileSync(file, 'utf8');
+  const raw = readFileSync(file, 'utf8');
+  const current = lf(raw);
   const next = build(current, root);
   const missing = missingEvals(root);
   if (check) {
@@ -144,7 +155,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (bad) process.exit(1);
     console.log('catalog ok');
   } else {
-    writeFileSync(file, next);
+    writeFileSync(file, raw.includes('\r\n') ? next.replace(/\n/g, '\r\n') : next);
     console.log(`wrote ${file}`);
     if (missing.length) console.error('warning: skills without trigger and no-trigger eval cases: ' + missing.join(', '));
   }

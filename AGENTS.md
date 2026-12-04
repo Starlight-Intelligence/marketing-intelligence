@@ -4,7 +4,7 @@ Instructions for any agent working in this repository.
 
 ## What this repo is
 
-A public pack of marketing playbook skills under `skills/<name>/`, installed with `npx skills add Starlight-Intelligence/marketing-intelligence`. Each skill is one `SKILL.md` plus `evals/evals.json`. Runnable cases for `claude plugin eval` live under the owning plugin's `evals/<skill>-<case>/` (`prompt.md` plus `graders/*.md`): the repo root `evals/` for `skills/`, and `plugins/<name>/evals/` for that plugin's skills, because a plugin's skills only load when it is the eval target. Every skill has a `<skill>-no-trigger` case and a trigger case: `<skill>-trigger`, or a numbered `<skill>-<n>` case whose graders check that the skill fired. `node scripts/skills-catalog.mjs --check` enforces this in CI.
+A public pack of marketing playbook skills under `skills/<name>/`, installed with `npx skills add Starlight-Intelligence/marketing-intelligence`. Each skill under `skills/` is one `SKILL.md` plus `evals/evals.json`; plugin skills under `plugins/<name>/skills/` are a `SKILL.md` with eval cases in that plugin's `evals/`. Runnable cases for `claude plugin eval` live under the owning plugin's `evals/<skill>-<case>/` (`prompt.md` plus `graders/*.md`): the repo root `evals/` for `skills/`, and `plugins/<name>/evals/` for that plugin's skills, because a plugin's skills only load when it is the eval target. Every skill has a `<skill>-no-trigger` case and a trigger case: `<skill>-trigger`, or a numbered `<skill>-<n>` case whose graders check that the skill fired. `node scripts/skills-catalog.mjs --check` enforces this in CI.
 
 ## Rules for changes
 

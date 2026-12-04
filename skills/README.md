@@ -1,6 +1,6 @@
 # Marketing intelligence skills
 
-Playbooks for agents that do marketing work: launches, ads inside AI assistants, and being cited by them. Each skill is a `SKILL.md` with its own `evals/`, works in any agent that reads skills, and stops at the decisions a human should make: prices, publishing, sending and spending.
+Playbooks for agents that do marketing work: launches, ads inside AI assistants, and being cited by them. Each skill is a `SKILL.md` with eval cases, works in any agent that reads skills, and stops at the decisions a human should make: prices, publishing, sending and spending.
 
 ## Install
 
