@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { hasNameAndDescription, checkSkills, findSkillFiles } from '../scripts/check-skill-frontmatter.mjs';
+import { hasNameAndDescription, checkSkills, findSkillFiles, findDistributedSkillFiles, distributedSkillRoots } from '../scripts/check-skill-frontmatter.mjs';
 
 const VALID = '---\nname: demo\ndescription: Use when testing the checker.\n---\n\n# Demo\n';
 
@@ -74,9 +74,41 @@ test('CLI exits 1 on a tree with no SKILL.md files', () => {
   }
 });
 
-test('every SKILL.md in this repo passes, and there is at least one', () => {
-  assert.ok(findSkillFiles('.').length > 0, 'no SKILL.md files found in this repo');
+test('every distributed SKILL.md in this repo passes, and there is at least one', () => {
+  assert.ok(findDistributedSkillFiles('.').length > 0, 'no distributed SKILL.md files found in this repo');
   assert.deepEqual(checkSkills('.'), []);
+});
+
+test('the scope is skills/ and plugins/*/skills/ only; eve-teams/ is excluded on purpose', () => {
+  const rel = (p) => p.split(/[\\/]/).join('/');
+  const roots = distributedSkillRoots('.').map(rel);
+  assert.ok(roots.includes('skills'));
+  assert.ok(roots.includes('plugins/starlight-search-intelligence/skills'));
+  assert.ok(roots.every((r) => r === 'skills' || /^plugins\/[^/]+\/skills$/.test(r)), roots.join(', '));
+  const all = findSkillFiles('.').map(rel);
+  const scoped = new Set(findDistributedSkillFiles('.').map(rel));
+  const excluded = all.filter((p) => !scoped.has(p));
+  // The only SKILL.md files outside the check are Eve subagent overlays. Anything else new must be scoped in or named here.
+  assert.ok(excluded.length > 0, 'expected eve-teams overlays to exist; drop this assertion if they moved');
+  assert.deepEqual(excluded.filter((p) => !p.startsWith('eve-teams/')), []);
+});
+
+test('a bad SKILL.md under plugins/*/skills fails; one outside the distributed roots is ignored', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skills-scope-'));
+  try {
+    mkdirSync(join(root, 'skills', 'good'), { recursive: true });
+    writeFileSync(join(root, 'skills', 'good', 'SKILL.md'), VALID);
+    mkdirSync(join(root, 'eve-teams', 'x', 'skills', 'overlay'), { recursive: true });
+    writeFileSync(join(root, 'eve-teams', 'x', 'skills', 'overlay', 'SKILL.md'), '---\ndescription: no name\n---\n');
+    assert.deepEqual(checkSkills(root), []);
+    mkdirSync(join(root, 'plugins', 'p', 'skills', 'bad'), { recursive: true });
+    writeFileSync(join(root, 'plugins', 'p', 'skills', 'bad', 'SKILL.md'), '---\nname: bad\n---\n');
+    const bad = checkSkills(root);
+    assert.equal(bad.length, 1);
+    assert.match(bad[0], /plugins[\\/]p[\\/]skills[\\/]bad[\\/]SKILL\.md$/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('CI runs the checked-in script, not an inline copy', async () => {

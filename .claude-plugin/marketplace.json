@@ -10,6 +10,11 @@
       "name": "marketing-team",
       "source": "./",
       "description": "An eleven-seat marketing team with memory, expiring platform facts, a claims check and a hand-off to a second-provider critic. Stages work for human approval."
+    },
+    {
+      "name": "starlight-search-intelligence",
+      "source": "./plugins/starlight-search-intelligence",
+      "description": "Evidence-led SEO, AEO, GEO and AI-search visibility skills with source provenance and reviewable implementation plans. Skills only."
     }
   ]
 }
