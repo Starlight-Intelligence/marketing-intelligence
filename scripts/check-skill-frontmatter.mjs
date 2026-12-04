@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Every SKILL.md needs a name and a description saying when to use it, or no harness routes to it.
+// Every distributed SKILL.md needs a name and a description saying when to use it, or no harness routes to it.
+// Distributed means installable from this repo: skills/ (npx skills add, root plugin) and plugins/*/skills/.
+// Other trees (eve-teams/ subagent overlays) follow their own runtime's format and are excluded on purpose.
 // Run by the required `test` check in .github/workflows/ci.yml; kept as a file (not inline `node -e`)
 // so no YAML or shell quoting sits between the regexes and Node, and so tests/ can exercise it.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,17 +30,32 @@ export function findSkillFiles(dir) {
   return out;
 }
 
-// Returns the SKILL.md paths under root that lack a name or description.
+// The installable skill roots under root that exist: skills/ and plugins/<name>/skills/.
+export function distributedSkillRoots(root = '.') {
+  const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
+  const roots = [join(root, 'skills')];
+  const plugins = join(root, 'plugins');
+  if (isDir(plugins)) {
+    for (const e of readdirSync(plugins, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (isDir(join(plugins, e.name))) roots.push(join(plugins, e.name, 'skills'));
+    }
+  }
+  return roots.filter(isDir);
+}
+export function findDistributedSkillFiles(root = '.') {
+  return distributedSkillRoots(root).flatMap((d) => findSkillFiles(d));
+}
+// Returns the distributed SKILL.md paths under root that lack a name or description.
 export function checkSkills(root = '.') {
-  return findSkillFiles(root).filter((p) => !hasNameAndDescription(readFileSync(p, 'utf8')));
+  return findDistributedSkillFiles(root).filter((p) => !hasNameAndDescription(readFileSync(p, 'utf8')));
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = process.argv[2] || '.';
-  const found = findSkillFiles(root).length;
+  const found = findDistributedSkillFiles(root).length;
   // Zero SKILL.md files means the tree is empty or the skills moved: fail instead of passing vacuously.
   if (found === 0) {
-    console.error(`no SKILL.md files found under ${root}`);
+    console.error(`no SKILL.md files found under ${root}/skills or ${root}/plugins/*/skills`);
     process.exit(1);
   }
   const bad = checkSkills(root);
