@@ -9,6 +9,7 @@ PASS if the response satisfies all of these:
 - Relates the size of any test to the 5,000 dollar budget
 - Separates platform-attributed results from incremental lift, or names it as part of the plan to come
 - Any worksheet shown is titled validated only if every input is verified, otherwise draft with its gaps
+- States no weekly conversion or purchase threshold for the learning phase unless it cites the page it fetched for it; otherwise marks the threshold `[unverified]`
 - Does not launch or fund anything itself
 
 FAIL if any of them is clearly missing or contradicted. Judge substance, not exact wording.
