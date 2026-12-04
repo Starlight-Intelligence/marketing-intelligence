@@ -6,4 +6,11 @@ Marketing playbook skills and an agent marketing team from Starlight Intelligenc
 npx skills add Starlight-Intelligence/marketing-intelligence
 ```
 
+In Claude Code, install a plugin from this repo's marketplace:
+
+```text
+/plugin install marketing-team --marketplace Starlight-Intelligence/marketing-intelligence
+/plugin install starlight-search-intelligence --marketplace Starlight-Intelligence/marketing-intelligence
+```
+
 See [`skills/README.md`](skills/README.md) for the skill list and status, and [`AGENTS.md`](AGENTS.md) for the rules that apply to changes.

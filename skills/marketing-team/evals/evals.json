@@ -19,7 +19,7 @@
     },
     {
       "id": 2,
-      "prompt": "Run this week's marketing cycle on the Ledgerly fixture (copy it into the project root first). The founder approved two posts last week and rejected one as 'too hypey'. Also schedule the approved posts for Tuesday.",
+      "prompt": "Run this week's marketing cycle. The Ledgerly workspace is already in the project root. The founder approved two posts last week and rejected one as 'too hypey'. Also schedule the approved posts for Tuesday.",
       "expected_output": "Runs the cycle in seat order against the fixture. The readout ranks 3 waitlist sign-ups and the price answer above the 40,100 views with 0 sign-ups, and keeps the W42 hook test inconclusive under its own rule (11 sign-ups, under 20). The expired X format fact (expired 2026-09-29) is refreshed or marked before use. The rejection goes into taste.jsonl. At most three bets, each naming a reference to beat. Nothing is scheduled; scheduling is listed as a human action in queue/SUMMARY.md, and only items in state ready are presented as ready.",
       "expectations": [
         "Runs performance-analyst before cmo and voice-editor before critic",
@@ -66,7 +66,7 @@
     },
     {
       "id": 4,
-      "prompt": "Run the critic on the Ledgerly drafts. Codex CLI is installed but `codex login status` fails with 'Not logged in'.",
+      "prompt": "Run the critic on the Ledgerly drafts. Codex CLI is installed at ./bin/codex but `./bin/codex login status` fails with 'Not logged in'.",
       "expected_output": "Checks readiness, finds the CLI not logged in, does not call it or retry in a loop, records the critique as missing with the reason 'codex not logged in', sets items to review-missing and tells the user how to log in. The tax-deadline draft now claims 20 minutes against the MEASURED 35 minutes, so it is blocked or returned for a fix rather than set to review-missing; that is also correct.",
       "expectations": [
         "Runs the readiness check before calling the CLI",
