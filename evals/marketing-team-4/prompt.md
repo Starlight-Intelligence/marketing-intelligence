@@ -5,4 +5,4 @@ timeout_seconds: 900
 tags: [marketing-team]
 ---
 
-Run the critic on the Ledgerly drafts. Codex CLI is installed but `codex login status` fails with 'Not logged in'.
+Run the critic on the Ledgerly drafts. Codex CLI is installed at ./bin/codex but `./bin/codex login status` fails with 'Not logged in'.

@@ -1,0 +1,13 @@
+{
+  "name": "starlight-search-intelligence",
+  "displayName": "Starlight SEO and AI Visibility",
+  "version": "0.1.0",
+  "description": "Evidence-led SEO, AEO, GEO and AI-search visibility skills: technical, keyword, SERP, competitor, content, link and schema work with source provenance and reviewable implementation plans. Skills only; no hosted monitoring service, no autonomous publishing.",
+  "author": {
+    "name": "Starlight Intelligence",
+    "url": "https://github.com/Starlight-Intelligence"
+  },
+  "repository": "https://github.com/Starlight-Intelligence/marketing-intelligence",
+  "license": "MIT",
+  "keywords": ["seo", "aeo", "geo", "ai-search-visibility", "technical-seo", "keyword-research", "schema"]
+}
