@@ -126,10 +126,14 @@ export function renderTable(root = '.') {
     }
     out.push('');
   }
-  out.push('### Planned', '', '| Skill | What it will do |', '|---|---|');
   const onDisk = new Set(skills.map((s) => s.name));
-  for (const [n, d] of PLANNED.filter(([n]) => !onDisk.has(n))) out.push(`| \`${n}\` | ${d} |`);
-  out.push('', END);
+  const planned = PLANNED.filter(([n]) => !onDisk.has(n));
+  if (planned.length) {
+    out.push('### Planned', '', '| Skill | What it will do |', '|---|---|');
+    for (const [n, d] of planned) out.push(`| \`${n}\` | ${d} |`);
+    out.push('');
+  }
+  out.push(END);
   return out.join('\n');
 }
 

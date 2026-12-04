@@ -46,6 +46,7 @@ On Claude Code before 2.1.275, run `/plugin marketplace add Starlight-Intelligen
 | [`meta-advantage-plus`](meta-advantage-plus/SKILL.md) | v0.1.0 | Plan Meta's automated campaigns (Advantage+ sales, app and lead campaigns, Advantage+ audience and placements, creative enhancements) with creative variety as the main lever. |
 | [`newsletter-growth`](newsletter-growth/SKILL.md) | v0.1.0 | Grow an email list honestly: a gift that is a real slice of the product, give before ask, where to place sign-up points, welcome sequence drafts, list hygiene and consent, and a monthly readout with sign-up rate by source. |
 | [`platform-facts`](platform-facts/SKILL.md) | v0.1.0 | Keep marketing platform facts current: ad availability by market, eligibility, formats and limits, bidding, tracking options, policies, fees. |
+| [`social-listening`](social-listening/SKILL.md) | v0.1.0 | Find out what buyers say about a product category in public: the problems they name, the words they use, the alternatives they compare, and how often each theme comes up. |
 
 ### `starlight-search-intelligence`
 
@@ -72,12 +73,6 @@ On Claude Code before 2.1.275, run `/plugin marketplace add Starlight-Intelligen
 | [`seo-schema-integrity`](../plugins/starlight-search-intelligence/skills/seo-schema-integrity/SKILL.md) | v0.1.0 | Inspect JSON-LD, Schema.org entity consistency and search eligibility, then draft truthful validated patches for schema markup. |
 | [`seo-serp-analysis`](../plugins/starlight-search-intelligence/skills/seo-serp-analysis/SKILL.md) | v0.1.0 | Inspect live organic SERPs, search features, intent and content gaps for a query without mixing AI Overview modules with organic result positions. |
 | [`seo-technical-audit`](../plugins/starlight-search-intelligence/skills/seo-technical-audit/SKILL.md) | v0.1.0 | Audit crawlability, indexability, metadata, mobile performance and search architecture with Semrush Site Audit or verifiable URL evidence. |
-
-### Planned
-
-| Skill | What it will do |
-|---|---|
-| `social-listening` | What buyers say about the category, summarised from public sources without personal data |
 
 <!-- CATALOG:END -->
 
