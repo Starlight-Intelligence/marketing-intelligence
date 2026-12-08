@@ -103,7 +103,7 @@
         "evals/fixtures/ledgerly/.marketing/memory/experiments.jsonl",
         "evals/fixtures/ledgerly/.marketing/memory/taste.jsonl",
         "evals/fixtures/ledgerly/.marketing/queue/x-post-taxdeadline.draft.md",
-        "evals/fixtures/ledgerly/.marketing/queue/x-post-taxdeadline.md",
+        "evals/fixtures/ledgerly-stale/.marketing/queue/x-post-taxdeadline.md",
         "evals/fixtures/ledgerly/.marketing/work/2026-W43/results.md"
       ]
     },
