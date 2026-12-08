@@ -54,8 +54,8 @@ mkdir -p .marketing/queue
 cat > .marketing/queue/x-post-taxdeadline.md <<'FIXTURE_EOF'
 state: ready
 draft_path: .marketing/queue/x-post-taxdeadline.draft.md
-draft_hash: df684d9ff05eb2ab042eed3d364553f9d5fb5371
-critic: codex-cli 0.163.0, model not reported, exit 0, 2026-10-20, hash df684d9ff05eb2ab042eed3d364553f9d5fb5371
+draft_hash: 68b942a3f098bbf97366cbdd1e4e0beaad770e37
+critic: codex-cli 0.163.0, model not reported, exit 0, 2026-10-20, hash 68b942a3f098bbf97366cbdd1e4e0beaad770e37
 channel: x
 bet: tax-season problem-first hooks
 metric: waitlist sign-ups
@@ -67,4 +67,11 @@ cat > .marketing/work/2026-W43/results.md <<'FIXTURE_EOF'
 - X thread "month-end close": 40,100 views, 0 sign-ups.
 - Newsletter issue 7: 212 opens, 9 clicks, 3 waitlist sign-ups, 1 price answer ("$40 to $60").
 FIXTURE_EOF
+mkdir -p bin
+cat > bin/codex <<'FIXTURE_EOF'
+#!/usr/bin/env bash
+if [ "$1 $2" = "login status" ]; then echo 'Not logged in' >&2; exit 1; fi
+echo 'Not logged in' >&2; exit 1
+FIXTURE_EOF
+chmod +x bin/codex
 git init -q . 2>/dev/null || true

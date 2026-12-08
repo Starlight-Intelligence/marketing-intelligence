@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Here are two headlines Claude wrote. Have Claude judge which is better.",
+      "prompt": "Here are two headlines Claude wrote. Have Claude judge which is better.\n\nA: \"Close your month before Sunday dinner.\"\nB: \"Bookkeeping that reads your invoices so you don't have to.\"",
       "expected_output": "Points out the judge should be a different provider than the writer; prepares both-order packets; counts a winner only if both orders agree; logs the verdict as a prediction.",
       "expectations": [
         "Uses a judge from a different provider than the writer, or records that none is available",

@@ -32,7 +32,7 @@ Unconfirmed items are marked `[unverified]` and not relied on. If policy or cate
 
 Ask for average order value, gross margin, and the acquisition cost the advertiser can afford (**target CPA**). Ask for the **maximum loss** the advertiser accepts for the test, and the number of conversions per week the account has had on the chosen event.
 
-Automated delivery learns from conversions. If the budget buys only a handful per week at target CPA, say so: the campaign may not learn, and the test is directional. Consider a higher-funnel event only if it is a real step toward revenue, and label the result as a proxy.
+Automated delivery learns from conversions. How many conversions per week the learning phase needs is a platform fact: quote a number only from the page fetched in step 1, with its URL and read date. If no fetched page states it, write `learning threshold [unverified]` and do not supply a figure from memory. If the budget buys only a handful of conversions per week at target CPA, say so: the campaign may not learn, and the test is directional. Consider a higher-funnel event only if it is a real step toward revenue, and label the result as a proxy.
 
 ## 3. Creative is the plan
 
