@@ -36,7 +36,7 @@ export function distributedSkillRoots(root = '.') {
   const roots = [join(root, 'skills')];
   const plugins = join(root, 'plugins');
   if (isDir(plugins)) {
-    for (const e of readdirSync(plugins, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    for (const e of readdirSync(plugins, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
       if (isDir(join(plugins, e.name))) roots.push(join(plugins, e.name, 'skills'));
     }
   }
